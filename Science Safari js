@@ -1,0 +1,30 @@
+// Science Safari — short JS
+document.addEventListener("DOMContentLoaded", () => {
+  let score = 0;
+  const scoreEl = document.querySelector(".score");
+  const cards = document.querySelectorAll(".card");
+  const resetBtn = document.querySelector(".btn.reset");
+
+  // update score display
+  function updateScore() {
+    scoreEl.textContent = "Score: " + score;
+  }
+
+  // card click → +10 points
+  cards.forEach(card => {
+    card.addEventListener("click", () => {
+      score += 10;
+      updateScore();
+      card.classList.add("pulse"); // small animation
+      setTimeout(() => card.classList.remove("pulse"), 600);
+    });
+  });
+
+  // reset button
+  resetBtn?.addEventListener("click", () => {
+    score = 0;
+    updateScore();
+  });
+
+  updateScore(); // initialize
+});
