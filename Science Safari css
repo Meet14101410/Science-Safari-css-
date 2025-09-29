@@ -1,0 +1,44 @@
+/* Science Safari — short CSS */
+:root{
+  --bg:#0f1724; --card:#0b1220; --accent:#26d07a; --muted:#9aa6b2; --glass: rgba(255,255,255,0.06);
+  --radius:12px; --gap:14px; --maxw:1100px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:
+  radial-gradient(circle at 10% 10%, rgba(38,208,122,0.06), transparent 8%),
+  linear-gradient(180deg,#071023 0%, #081426 60%); color:#e6f0f2}
+
+.app{max-width:var(--maxw);margin:32px auto;padding:24px;backdrop-filter: blur(6px)}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.title{font-size:1.6rem;font-weight:700;letter-spacing:0.4px;display:flex;align-items:center;gap:12px}
+.title .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4fe7b0);display:grid;place-items:center;color:#042022;font-weight:800}
+.sub{color:var(--muted);font-size:0.9rem}
+
+/* Score / controls */
+.controls{display:flex;gap:10px;align-items:center}
+.btn{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:10px 14px;border-radius:10px;color:var(--accent);cursor:pointer;font-weight:600}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(2,6,23,0.6)}
+.score{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));padding:8px 12px;border-radius:999px;font-weight:700;color:#dffbe8}
+
+/* Game board */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--gap);margin-top:18px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));padding:16px;border-radius:var(--radius);min-height:120px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s ease, box-shadow .18s ease;border:1px solid rgba(255,255,255,0.03)}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+.card .label{font-weight:700;font-size:1.05rem}
+.card .meta{color:var(--muted);font-size:0.85rem}
+
+/* Level badge */
+.badge{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700;color:var(--accent);font-size:0.85rem}
+
+/* Responsive tweaks */
+@media (max-width:520px){
+  .title{font-size:1.2rem}
+  .board{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+}
+
+/* Small animated hint */
+.hint{font-size:0.85rem;color:var(--muted);margin-top:10px;opacity:.9}
+.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
